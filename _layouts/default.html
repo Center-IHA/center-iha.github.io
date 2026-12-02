@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+{%- comment -%}
+  Layout for every page of the Center for Intelligence and Human Affairs site.
+  Settings: _data/settings.yml
+{%- endcomment -%}
+{%- assign s = site.data.settings -%}
+<html lang="en">
+{% include head.html %}
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="wrap">
+{% include masthead.html %}
+<main id="content">
+{{ content }}
+</main>
+{% include footer.html %}
+</div>
+<script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+</body>
+</html>

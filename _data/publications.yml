@@ -1,0 +1,35 @@
+# ===========================================================================
+# PUBLICATIONS AND RESEARCH OUTPUTS  (shown in the Publications section of /research/)
+#
+# Add an entry only once the output actually exists in that form.
+# Unfinished work belongs on its project page (status: "Ongoing research",
+# "Working draft", etc.), not here.
+#
+# `category` must be one of:
+#   paper          peer-reviewed or published paper
+#   preprint       publicly posted preprint (e.g. arXiv, SSRN)
+#   working_paper  circulated working paper
+#   artifact       dataset, benchmark, code, model weights, steering vectors…
+#
+# Fields:
+#   title:     Title of the output.
+#   authors:   Author list as it appears on the output.
+#   year:      Year of release.
+#   venue:     (optional) Journal, conference, repository or archive.
+#   url:       (optional) Link to the output.
+#   project:   (optional) File name of the related project, without ".md"
+#              (e.g. i-think-therefore-it-is). Adds a link to the project page.
+#   note:      (optional) Short note.
+#
+# Example (remove the leading "# " on each line to use it):
+#
+# - category: preprint
+#   title: "Title of the Paper"
+#   authors: "A. Author, B. Author"
+#   year: 2027
+#   venue: "arXiv"
+#   url: "https://arxiv.org/abs/0000.00000"
+#   project: i-think-therefore-it-is
+# ===========================================================================
+
+[]

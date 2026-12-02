@@ -1,0 +1,35 @@
+# ===========================================================================
+# SITE SETTINGS  (used by every page)
+# ===========================================================================
+
+name: "Center for Intelligence and Human Affairs"
+tagline: "Independent research in artificial intelligence, human behavior, and law."
+
+# Default search-engine description (pages can override with `description:`).
+description: "The Center for Intelligence and Human Affairs is an independent, multidisciplinary research organization investigating intelligent systems, their mechanisms, and their relationships with individuals, society, and law."
+
+# Contact address used on the Contact page and footer.
+# Currently the founder's address (the same one the former "Join" buttons used).
+# Replace it here if the Center gets its own address.
+email: "vkarthikeyan@stanford.edu"
+interest_subject: "Center for Intelligence and Human Affairs: expression of interest"
+support_subject: "Center for Intelligence and Human Affairs: supporting the Center"
+
+# Member log in (/members/). Members sign in with their GitHub account
+# and land on the Center's GitHub organization, where members (and only
+# members) see its private repositories. To send them to one repository
+# instead, use "Center-IHA/<repository>". Leave empty to show "being set up".
+members_repo: "Center-IHA"
+
+# Name shown in the footer copyright line.
+copyright_holder: "Center for Intelligence and Human Affairs"
+
+# Short statement shown in the footer of every Center page.
+independence_note: "The Center is an independent, nonpartisan research organization. Views expressed in its outputs are those of their authors. Academic affiliations listed for individual researchers identify those researchers only and do not imply institutional sponsorship or endorsement."
+
+# Navigation bar, in order.
+navigation:
+  - { title: "Research", url: "/research/" }
+  - { title: "Blog",     url: "/blog/" }
+  - { title: "People",   url: "/people/" }
+  - { title: "Contact",  url: "/contact/" }

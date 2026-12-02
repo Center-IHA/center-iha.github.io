@@ -1,0 +1,52 @@
+---
+layout: default
+title: "People"
+permalink: /people/
+description: "Researchers at the Center for Intelligence and Human Affairs, and how to join."
+# People: _data/people.yml (instructions at the top of that file).
+# The first person listed is shown on a row of their own.
+---
+{%- assign people = site.data.people -%}
+{%- assign s = site.data.settings -%}
+<header class="phead bleed">
+  <h1>People</h1>
+  <p class="intro">The researchers working on the Center’s projects. Interested in joining? See <a href="{{ '/contact/' | relative_url }}#join">Join us</a>. Academic affiliations identify individual researchers and do not indicate institutional sponsorship of the Center.</p>
+</header>
+
+<section class="band nolabel" aria-label="Researchers">
+  <div class="body full">
+    {%- if people and people.size > 0 %}
+    {%- assign m = people.first %}
+    <div class="pcard lead">
+        {%- if m.image %}
+        <img class="pphoto" src="{% if m.image contains '://' %}{{ m.image }}{% else %}{{ m.image | relative_url }}{% endif %}" alt="Portrait of {{ m.name }}" loading="lazy">
+        {%- else %}
+        <div class="pphoto blank" aria-hidden="true"></div>
+        {%- endif %}
+        <div class="pbody">
+          <p class="role">{{ m.role }}</p>
+          <h3>{% if m.url %}<a href="{% if m.url contains '://' %}{{ m.url }}{% else %}{{ m.url | relative_url }}{% endif %}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</h3>
+          {% if m.bio %}{{ m.bio | markdownify }}{% endif %}
+        </div>
+    </div>
+    {%- if people.size > 1 %}
+    <ul class="pcards">
+      {%- for m in people offset:1 %}
+      <li class="pcard">
+        {%- if m.image %}
+        <img class="pphoto" src="{% if m.image contains '://' %}{{ m.image }}{% else %}{{ m.image | relative_url }}{% endif %}" alt="Portrait of {{ m.name }}" loading="lazy">
+        {%- else %}
+        <div class="pphoto blank" aria-hidden="true"></div>
+        {%- endif %}
+        <div class="pbody">
+          <p class="role">{{ m.role }}</p>
+          <h3>{% if m.url %}<a href="{% if m.url contains '://' %}{{ m.url }}{% else %}{{ m.url | relative_url }}{% endif %}">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</h3>
+          {% if m.bio %}{{ m.bio | markdownify }}{% endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- endif %}
+  </div>
+</section>

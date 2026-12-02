@@ -1,0 +1,38 @@
+---
+layout: default
+title: "Blog"
+permalink: /blog/
+description: "Essays and op-eds on artificial intelligence by researchers at the Center for Intelligence and Human Affairs."
+# Content lives in _data/blog.yml (instructions at the top of that file).
+---
+{%- assign posts = site.data.blog.articles -%}
+<header class="phead bleed">
+  <h1>Blog</h1>
+  <p class="intro">Essays and op-eds on artificial intelligence and its governance by the Center’s researchers. Each piece reflects the views of its author.</p>
+</header>
+
+<section class="band" aria-labelledby="b-list">
+  <h2 class="label" id="b-list">Op-eds</h2>
+  <div class="body full">
+    <ul class="plist posts">
+      {%- for a in posts %}
+      {%- assign live = false -%}{%- if a.url and a.url != "" -%}{%- assign live = true -%}{%- endif -%}
+      <li>
+        {%- if a.image %}
+        {%- if a.image contains '://' -%}{%- assign img = a.image -%}{%- else -%}{%- assign img = a.image | relative_url -%}{%- endif %}
+        {% if live %}<a class="thumb" href="{{ a.url }}" tabindex="-1" aria-hidden="true">{% else %}<div class="thumb">{% endif %}<img src="{{ img }}" alt="" loading="lazy">{% if live %}</a>{% else %}</div>{% endif %}
+        {%- else %}
+        <div class="thumb" aria-hidden="true"></div>
+        {%- endif %}
+        <div>
+          {% if a.series %}<p class="kicker">{{ a.series }}</p>{% endif %}
+          <h3>{% if live %}<a href="{{ a.url }}">{{ a.title }}</a>{% else %}{{ a.title }}{% endif %}</h3>
+          <p class="meta">{{ a.author }}<span class="sep" aria-hidden="true">|</span>{{ a.date }}</p>
+          {% if a.blurb %}<div class="sum">{{ a.blurb | markdownify }}</div>{% endif %}
+          {% if live %}<p class="more"><a href="{{ a.url }}">Read in {{ a.outlet }}&nbsp;→</a></p>{% else %}<p class="status">Forthcoming in {{ a.outlet }}</p>{% endif %}
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>

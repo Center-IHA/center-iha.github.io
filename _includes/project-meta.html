@@ -1,0 +1,3 @@
+{%- comment -%} Status line for a project. Usage: {% include project-meta.html project=p %} {%- endcomment -%}
+{%- assign pr = include.project -%}
+<p class="meta"><span class="status">{{ pr.status }}</span></p>

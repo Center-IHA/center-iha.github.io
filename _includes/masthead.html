@@ -1,0 +1,18 @@
+{%- assign s = site.data.settings -%}
+<header class="mast">
+  <a class="brand" href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>
+    {% include mark.html size="40" %}
+    <span class="brand-name">Center for Intelligence<br>and Human Affairs</span>
+  </a>
+  <nav aria-label="Center">
+    <ul>
+      {%- for item in s.navigation %}
+      {%- assign current = false -%}
+      {%- if page.url == item.url -%}{%- assign current = true -%}{%- endif -%}
+      {%- if page.collection == "projects" and item.url == "/research/" -%}{%- assign current = true -%}{%- endif %}
+      <li><a href="{{ item.url | relative_url }}"{% if current %} aria-current="{% if page.url == item.url %}page{% else %}true{% endif %}"{% endif %}>{{ item.title }}</a></li>
+      {%- endfor %}
+      <li class="member"><a href="{{ '/members/' | relative_url }}"{% if page.url == "/members/" %} aria-current="page"{% endif %}>Member log in</a></li>
+    </ul>
+  </nav>
+</header>

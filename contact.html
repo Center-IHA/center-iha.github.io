@@ -1,0 +1,39 @@
+---
+layout: default
+title: "Contact"
+permalink: /contact/
+description: "Join, support, or contact the Center for Intelligence and Human Affairs."
+# The address and email subjects are set in _data/settings.yml.
+---
+{%- assign s = site.data.settings -%}
+<header class="phead bleed">
+  <h1>Contact</h1>
+  <p class="intro">Join the Center’s research, support its work, or write with a question.</p>
+  <nav class="jump" aria-label="On this page"><a href="#join">Join us</a><a href="#support">Support the Center</a><a href="#enquiries">Other enquiries</a></nav>
+</header>
+
+<section class="band" id="join" aria-labelledby="c-join">
+  <h2 class="label" id="c-join">Join us</h2>
+  <div class="body">
+    <p class="lede">We are looking for motivated individuals to join us, with any level of experience in theoretical and empirical machine learning, statistics, economics, public policy, or law.</p>
+    <p>We value diligence, the curiosity to question fundamental assumptions, and the ability to learn on the go.</p>
+    <p>To express interest, write by email. It helps to include:</p>
+    <ul>
+      <li>your background and current affiliation, if any;</li>
+      <li>the <a href="{{ '/research/' | relative_url }}">projects</a> that interest you; and</li>
+      <li>relevant prior work, such as papers, code, or writing samples.</li>
+    </ul>
+    <p><a class="cta" href="mailto:{{ s.email }}?subject={{ s.interest_subject | uri_escape }}">Express interest</a></p>
+  </div>
+</section>
+
+{% include support.html %}
+
+<section class="band" id="enquiries" aria-labelledby="c-other">
+  <h2 class="label" id="c-other">Other enquiries</h2>
+  <div class="body">
+    <p>Questions about a specific project or output can be sent to the same address.</p>
+    <p><a class="cta2" href="mailto:{{ s.email }}">Email the Center</a></p>
+    <p class="meta">{{ s.email | replace: '@', ' [at] ' | replace: '.', ' [dot] ' }}</p>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+{%- assign s = site.data.settings -%}
+<footer class="foot bleed">
+  <a class="brand" href="{{ '/' | relative_url }}">
+    {% include mark.html size="34" bg="#D2C295" fg="#2E2D29" %}
+    <span class="brand-name">Center for Intelligence<br>and Human Affairs</span>
+  </a>
+  <div>
+    <div class="foot-top">
+      <ul>
+        <li><a href="{{ '/' | relative_url }}">Home</a></li>
+        {%- for item in s.navigation %}
+        <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+        {%- endfor %}
+      </ul>
+      <a class="donate" href="{{ '/contact/' | relative_url }}#support">Donate</a>
+    </div>
+    <p>{{ s.tagline }}</p>
+    <p>{{ s.independence_note }}</p>
+    <p class="copy">© {{ site.time | date: "%Y" }} {{ s.copyright_holder | default: s.name }}. All rights reserved.</p>
+  </div>
+</footer>

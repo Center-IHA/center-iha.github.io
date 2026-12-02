@@ -1,0 +1,17 @@
+{%- comment -%} Project tiles (home and Research pages). Each tile shows the project's
+    kolam, name and one-line `blurb`; the whole tile links to the project page.
+    Usage: {% include tiles.html projects=projects %} {%- endcomment -%}
+<ul class="tiles">
+  {%- for p in include.projects %}
+  {%- if p.kolam -%}{%- assign ksrc = p.kolam -%}{%- else -%}{%- capture ksrc -%}/assets/kolams/{{ p.slug }}.svg{%- endcapture -%}{%- endif %}
+  <li>
+    <a class="tile" href="{{ p.url | relative_url }}">
+      <span class="tile-img"><img src="{{ ksrc | relative_url }}" alt="" width="112" height="112" style="width:112px;height:112px" loading="lazy"></span>
+      <span class="tile-body">
+        <span class="tile-title">{{ p.short_title | default: p.title }}<span class="chev" aria-hidden="true">&nbsp;›</span></span>
+        <span class="tile-text">{{ p.blurb | default: p.summary }}</span>
+      </span>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>

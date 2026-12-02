@@ -1,0 +1,25 @@
+# ---------------------------------------------------------------------------
+# Center for Intelligence and Human Affairs — site settings.
+# After editing, GitHub Pages rebuilds automatically (about a minute).
+# Most content settings are in _data/settings.yml; see README.md.
+# ---------------------------------------------------------------------------
+
+title: "Center for Intelligence and Human Affairs"
+url: "https://center-iha.github.io"
+lang: "en"
+encoding: "utf-8"
+
+# One page per project, generated from the files in _projects/.
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope: { path: "", type: "projects" }
+    values: { layout: "project" }
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock

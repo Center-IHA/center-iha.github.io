@@ -1,0 +1,5 @@
+{%- comment -%} Project identifier (a small kolam). Usage: {% include kolam.html project=p size="40" %}
+    Uses the project's `kolam:` field, or /assets/kolams/<file name>.svg {%- endcomment -%}
+{%- assign kp = include.project -%}
+{%- if kp.kolam -%}{%- assign ksrc = kp.kolam -%}{%- else -%}{%- capture ksrc -%}/assets/kolams/{{ kp.slug }}.svg{%- endcapture -%}{%- endif -%}
+<img class="kolam" src="{{ ksrc | relative_url }}" width="{{ include.size | default: 40 }}" height="{{ include.size | default: 40 }}" style="width:{{ include.size | default: 40 }}px;height:{{ include.size | default: 40 }}px" alt="" loading="lazy">

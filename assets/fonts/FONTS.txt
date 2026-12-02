@@ -1,0 +1,8 @@
+Fonts used on the Center for Intelligence and Human Affairs pages (/ciha/):
+
+- Hanken Grotesk (variable weight, regular), Latin subset: headings, navigation, labels
+- Newsreader (variable optical size + weight; regular and italic), Latin subset: long-form text
+
+Both are distributed under the SIL Open Font License 1.1 (see the OFL-*.txt files in this
+folder). Files taken from the Fontsource packages @fontsource-variable/hanken-grotesk and
+@fontsource-variable/newsreader (v5.1.0).

@@ -1,0 +1,56 @@
+---
+layout: default
+title: "Home"
+permalink: /
+# Home page. Projects: _projects/. Text below can be edited directly.
+---
+{%- assign s = site.data.settings -%}
+{%- assign projects = site.projects | sort: "order" -%}
+<header class="hero bleed">
+  <img class="hero-kolam" src="{{ '/assets/kolams/hero.svg' | relative_url }}" alt="" aria-hidden="true">
+  <h1>Center for Intelligence and Human&nbsp;Affairs</h1>
+  <p class="tag">{{ s.tagline }}</p>
+  <div class="actions">
+    <a class="cta" href="{{ '/research/' | relative_url }}">Our research</a>
+    <a class="cta2" href="{{ '/contact/' | relative_url }}#join">Join us</a>
+  </div>
+</header>
+
+<section class="band" aria-labelledby="h-intro">
+  <h2 class="label" id="h-intro">The Center</h2>
+  <div class="body">
+    <p class="lede">The Center for Intelligence and Human Affairs is an independent, multidisciplinary research organization investigating intelligent systems, their underlying mechanisms, and their relationships with individuals, society, and the human condition.</p>
+    <p>Our work spans empirical machine learning, mechanistic interpretability, causal inference, human–AI interaction, and legal scholarship. We seek to understand how intelligent systems reason and behave, how their internal mechanisms contribute to observable outcomes, and how emerging technologies interact with human autonomy, social institutions, and established principles of law. Our work further encompasses the interpretation of law in relation to emerging technologies and the articulation of doctrinal principles to govern them.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-approach">
+  <h2 class="label" id="h-approach">Approach</h2>
+  <div class="body full">
+    {% include approach.html %}
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-ongoing">
+  <h2 class="label" id="h-ongoing">Ongoing research</h2>
+  <div class="body full">
+    {% include tiles.html projects=projects %}
+    <p class="more after-list"><a href="{{ '/research/' | relative_url }}">All research and publications</a></p>
+  </div>
+</section>
+
+<section class="band" id="independence" aria-labelledby="h-independence">
+  <h2 class="label" id="h-independence">Independence</h2>
+  <div class="body">
+    <p>The Center for Intelligence and Human Affairs is an independent, nonpartisan research organization. It is not part of Stanford University or any other institution, and it is not operated or sponsored by one. It does not support or oppose any political party, candidate, or campaign, and it welcomes researchers who hold differing views.</p>
+    <p>The academic affiliations of the Center’s researchers, listed on the <a href="{{ '/people/' | relative_url }}">People</a> page, identify those researchers only and do not imply institutional sponsorship or endorsement. The views expressed in the Center’s publications and other outputs are those of their authors.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-contact">
+  <h2 class="label" id="h-contact">Collaboration</h2>
+  <div class="body">
+    <p>We welcome enquiries from researchers and prospective collaborators whose interests overlap with the Center’s work.</p>
+    <p><a class="cta" href="{{ '/contact/' | relative_url }}">Contact the Center</a></p>
+  </div>
+</section>

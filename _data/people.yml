@@ -1,0 +1,39 @@
+# ===========================================================================
+# PEOPLE  (shown on /people/)
+#
+# List only real people who have agreed to be listed, with roles and
+# affiliations they have confirmed. Entries appear in the order written;
+# the FIRST entry is shown on a row of its own.
+#
+# Fields:
+#   name:          Full name.
+#   role:          Role at the Center (e.g. "Lead Investigator",
+#                  "Research Associate").
+#   image:         (optional) Square photo, e.g. /assets/people/name.jpg
+#                  (about 600 × 600 pixels). Without one, a Sandstone tile
+#                  is shown.
+#   bio:           (optional) Short biography, two or three sentences.
+#                  Markdown allowed. Affiliations mentioned here identify the
+#                  person only; they do not mean the institution is
+#                  affiliated with the Center.
+#   url:           (optional) Where the person's name links to (personal
+#                  website or LinkedIn).
+# ===========================================================================
+
+- name: "Vish Karthikeyan"
+  role: "Founder and Lead Investigator"
+  image: "/assets/people/vish-karthikeyan.jpg"
+  bio: "Vish Karthikeyan studies Computer Science on the Artificial Intelligence track, with a minor in Public Policy, at Stanford University, and is a Research Associate at the Stanford Institute for Human-Centered Artificial Intelligence. His research interests include statistical learning, natural language processing, public decision-making, constitutional law, and technology policy."
+  url: "https://vish-karthikeyan.github.io/"
+
+- name: "Pranav Ilango"
+  role: "Research Associate"
+  # image: "/assets/people/pranav-ilango.jpg"
+  bio: "Pranav Ilango is a first-year student at Brown University, with interests in applied mathematics, public health, and AI safety."
+  url: "https://www.linkedin.com/in/pranav-ilango/"
+
+- name: "Saisha Kodali"
+  role: "Research Associate"
+  # image: "/assets/people/saisha-kodali.jpg"
+  bio: "Saisha Kodali is a senior at UWC ISAK Japan."
+  url: "https://www.linkedin.com/in/saishakodali/"

@@ -1,0 +1,33 @@
+{%- assign s = site.data.settings -%}
+{%- if page.url == "/" -%}{%- assign full_title = s.name -%}{%- else -%}{%- capture full_title -%}{{ page.title }} | {{ s.name }}{%- endcapture -%}{%- endif -%}
+{%- assign desc = page.description | default: s.description -%}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ full_title | escape }}</title>
+  <meta name="description" content="{{ desc | strip_html | escape }}">
+  {% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ s.name | escape }}">
+  <meta property="og:title" content="{{ full_title | escape }}">
+  <meta property="og:description" content="{{ desc | strip_html | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ '/assets/logo/og-image.png' | absolute_url }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ s.name | escape }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#8C1515">
+  <link rel="icon" href="{{ '/assets/logo/icon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="icon" href="{{ '/assets/logo/favicon-32.png' | relative_url }}" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="{{ '/assets/logo/apple-touch-icon.png' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/hanken-grotesk-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ '/assets/fonts/newsreader-latin-opsz-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  {%- if page.url == "/" %}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"ResearchOrganization","name":{{ s.name | jsonify }},"url":{{ '/' | absolute_url | jsonify }},"description":{{ s.description | jsonify }}}
+  </script>
+  {%- endif %}
+</head>

@@ -1,0 +1,271 @@
+/* ==========================================================================
+   Center for Intelligence and Human Affairs — styles for the whole site.
+   Palette: Cardinal, Sandstone, ink, white. Type: Hanken Grotesk + Newsreader
+   (self-hosted; see assets/fonts/FONTS.txt). Logo files: assets/logo/.
+   ========================================================================== */
+
+@font-face{font-family:"Hanken Grotesk";src:url("../fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2-variations"),url("../fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-latin-opsz-normal.woff2") format("woff2-variations"),url("../fonts/newsreader-latin-opsz-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("../fonts/newsreader-latin-opsz-italic.woff2") format("woff2-variations"),url("../fonts/newsreader-latin-opsz-italic.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+
+:root{
+  --cardinal:#8C1515; --cardinal-deep:#5E1010;
+  --sand:#D2C295; --sand-light:#F3EEE0; --sand-dot:#B8A776;
+  --ink:#2E2D29; --text:#2E2D29; --grey:#5B5A55; --rule:#DEDAD0;
+  --paper:#FFFFFF;
+  --sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --wide:68rem; --half:34rem; --label:12rem; --gap:2.75rem; --gutter:1.5rem;
+}
+*{box-sizing:border-box}
+html{font-size:18px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--serif);font-optical-sizing:auto;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+a{color:var(--cardinal);text-decoration:underline;text-decoration-color:rgba(140,21,21,.35);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--cardinal-deep);text-decoration-color:currentColor}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cardinal);outline-offset:2px}
+p{margin:0 0 1rem}
+ul,ol{margin:0 0 1rem;padding-left:1.2rem}
+li{margin:0 0 .3rem}
+h1,h2,h3,h4{font-family:var(--sans);color:var(--ink);font-weight:700;line-height:1.15;margin:0;letter-spacing:-.01em}
+.wrap{max-width:var(--wide);margin:0 auto;padding:0 var(--gutter)}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.5rem .8rem;font-family:var(--sans);z-index:10}
+.skip:focus{left:.5rem;top:.5rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Full-bleed band that keeps its content aligned with .wrap */
+.bleed{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:max(var(--gutter),calc(50vw - var(--half)));padding-right:max(var(--gutter),calc(50vw - var(--half)))}
+
+/* ---- Masthead ----------------------------------------------------------- */
+.mast{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem 2rem;padding:1rem 0;border-bottom:1px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:.75rem;color:var(--ink);text-decoration:none}
+.brand:hover{color:var(--ink)}
+.brand .mark{display:block;flex:none}
+.brand-name{font-family:var(--sans);font-weight:700;font-size:.95rem;line-height:1.1;letter-spacing:-.01em;white-space:nowrap}
+.mast nav ul{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;list-style:none;margin:0;padding:0}
+.mast nav li{margin:0}
+.mast nav a{font-family:var(--sans);font-size:.85rem;font-weight:600;color:var(--ink);text-decoration:none;padding:.3rem 0;box-shadow:inset 0 -2px transparent}
+.mast nav a:hover{color:var(--cardinal)}
+.mast nav a[aria-current]{box-shadow:inset 0 -2px var(--cardinal)}
+.mast nav li.member{margin-left:.4rem}
+.mast nav li.member a{border:1.5px solid var(--ink);padding:.3rem .7rem;box-shadow:none}
+.mast nav li.member a:hover{background:var(--ink);color:#fff}
+.mast nav li.member a[aria-current]{background:var(--ink);color:#fff}
+main{padding:0 0 1rem}
+
+/* ---- Labels ------------------------------------------------------------- */
+.kicker,.band > .label,h3.sub{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--cardinal)}
+.kicker{margin:0 0 .8rem}
+
+/* ---- Home hero (Sandstone) --------------------------------------------- */
+.hero{position:relative;background:var(--sand);padding-top:3.6rem;padding-bottom:3.2rem;overflow:hidden}
+.hero .kicker{color:var(--cardinal-deep)}
+.hero h1{font-size:clamp(2.2rem,5.2vw,3.9rem);font-weight:800;line-height:1.02;letter-spacing:-.028em;max-width:13.5em;position:relative}
+.hero .tag{font-family:var(--serif);font-size:clamp(1.1rem,1.9vw,1.3rem);margin:1.2rem 0 0;max-width:30em;position:relative}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem;position:relative}
+.hero-kolam{position:absolute;right:max(var(--gutter),calc(50vw - var(--half)));top:50%;transform:translateY(-50%);width:min(34%,19rem);height:auto;pointer-events:none}
+
+/* ---- Bands: margin label + body ---------------------------------------- */
+.band{display:grid;grid-template-columns:var(--label) minmax(0,1fr);gap:var(--gap);padding:2.6rem 0;border-top:1px solid var(--rule)}
+.hero + .band,.phead + .band{border-top:0}
+.band > .label{padding-top:.35rem;margin:0}
+.band > .body{max-width:44rem}
+.band > .body.full{max-width:none}
+.band.nolabel{grid-template-columns:minmax(0,1fr)}
+.lede{font-size:1.22rem;line-height:1.55;color:var(--ink)}
+
+/* ---- Project lists ------------------------------------------------------ */
+.plist{list-style:none;margin:0;padding:0}
+.plist > li{margin:0;padding:1.1rem 0 1.2rem;border-top:1px solid var(--rule)}
+.plist > li:first-child{border-top:2px solid var(--ink)}
+.plist h3,.plist h4{font-size:1.12rem;line-height:1.3;margin:0 0 .35rem}
+.plist h3 a,.plist h4 a{color:var(--ink);text-decoration:none}
+.plist h3 a:hover,.plist h4 a:hover{color:var(--cardinal);text-decoration:underline}
+.plist .q{font-style:italic;margin:0 0 .55rem}
+.plist .sum{margin:0 0 .55rem;font-size:.97rem}
+.plist.compact > li{padding:.8rem 0 .85rem}
+.plist.compact h4{font-size:1rem;margin:0 0 .2rem}
+.meta{font-family:var(--sans);font-size:.8rem;color:var(--grey);margin:0;line-height:1.55}
+.meta a{color:var(--grey)}
+.meta a:hover{color:var(--cardinal)}
+.meta .sep{color:var(--rule);padding:0 .45rem}
+.status{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cardinal)}
+
+/* ---- Project kolam identifiers ----------------------------------------- */
+.kolam{display:block;flex:none}
+.plist > li.with-kolam{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1rem;align-items:start}
+.ptitle{display:flex;align-items:flex-start;gap:1.1rem}
+.ptitle .kolam{margin-top:.25rem}
+.mx{display:inline-flex;align-items:center;gap:.6rem}
+
+/* ---- People cards ------------------------------------------------------- */
+.pcards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.pcard{margin:0;background:var(--paper);border:1px solid var(--rule);border-top:3px solid var(--cardinal);display:flex;flex-direction:column}
+.pphoto{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 20%;background:var(--sand-light)}
+.pphoto.blank{background-color:var(--sand-light);background-image:radial-gradient(circle,var(--sand-dot) 2.2px,transparent 2.6px);background-size:24px 24px;background-position:center}
+.pbody{padding:1rem 1.1rem 1.2rem}
+.pbody .role{font-family:var(--sans);font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cardinal);margin:0 0 .35rem}
+.pbody h3{font-size:1.15rem;margin:0 0 .6rem}
+.pbody h3 a{color:var(--ink);text-decoration:none}
+.pbody h3 a:hover{color:var(--cardinal);text-decoration:underline}
+.pbody p{font-size:.93rem;line-height:1.55}
+.pbody p:last-child{margin-bottom:0}
+.pcard.lead{flex-direction:row;margin:0 0 1.25rem}
+.pcard.lead .pphoto{width:16rem;flex:none}
+.pcard.lead .pbody{padding:1.4rem 1.6rem;max-width:42rem;min-width:0;flex:1 1 auto}
+.pcard.lead .pbody h3{font-size:1.5rem}
+.pcard.lead .pbody p{font-size:1rem}
+.posts .kicker{margin:0 0 .35rem}
+.plist.posts > li{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:1.4rem;align-items:start}
+.posts .thumb{display:block;aspect-ratio:3/2;overflow:hidden;background:var(--sand-light)}
+.posts .thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.posts .sum p{margin:.5rem 0 .6rem}
+.band.join{background:var(--sand-light);border-top:0;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:max(var(--gutter),calc(50vw - var(--half)));padding-right:max(var(--gutter),calc(50vw - var(--half)))}
+
+/* ---- Inner page headers (Sandstone band) ------------------------------- */
+.phead{background:var(--sand-light);padding-top:2.8rem;padding-bottom:2.3rem;border-bottom:1px solid var(--rule)}
+.phead h1{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:800;letter-spacing:-.025em;line-height:1.05;max-width:20em}
+.phead .intro{font-size:1.12rem;margin:1rem 0 0;max-width:40em}
+.phead .meta{margin-top:1rem}
+.crumb{font-family:var(--sans);font-size:.8rem;font-weight:600;color:var(--grey);margin:0 0 .9rem}
+.crumb a{color:var(--cardinal)}
+
+/* ---- Research page ------------------------------------------------------ */
+.dirs{columns:2 16rem;column-gap:2rem;list-style:none;padding:0;margin:.4rem 0 1.4rem;font-size:.95rem}
+.dirs li{break-inside:avoid;padding-left:1rem;position:relative;margin:0 0 .3rem}
+.dirs li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--cardinal)}
+h3.sub{margin:1.5rem 0 .55rem}
+
+/* ---- Intersections table ------------------------------------------------ */
+.matrix{width:100%;border-collapse:collapse;font-size:.95rem;margin:.4rem 0 1rem}
+.matrix caption{text-align:left;font-family:var(--sans);font-size:.8rem;color:var(--grey);padding:0 0 .6rem;caption-side:top}
+.matrix th,.matrix td{border-bottom:1px solid var(--rule);padding:.65rem .5rem;vertical-align:top;text-align:left}
+.matrix thead th{font-family:var(--sans);font-size:.75rem;font-weight:700;letter-spacing:.06em;color:var(--grey);border-bottom:2px solid var(--ink);vertical-align:bottom}
+.matrix td.c,.matrix th.c{text-align:center;width:4.2rem}
+.matrix tbody th{font-family:var(--sans);font-weight:600;font-size:.92rem}
+.matrix tbody th a{color:var(--ink);text-decoration:none}
+.matrix tbody th a:hover{color:var(--cardinal);text-decoration:underline}
+.dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;background:var(--cardinal);vertical-align:middle}
+.key{font-family:var(--sans);font-size:.8rem;color:var(--grey);margin:0}
+
+/* ---- Project page ------------------------------------------------------- */
+.question{font-size:clamp(1.18rem,2vw,1.4rem);font-style:italic;line-height:1.45;color:var(--ink);margin:0;padding:0 0 0 1.1rem;border-left:3px solid var(--cardinal)}
+.prose h2{font-size:1.3rem;margin:2.2rem 0 .7rem}
+.prose h2:first-child{margin-top:0}
+.prose ul{padding-left:1.15rem}
+.prose li{margin:0 0 .45rem}
+.prose .note{font-size:.95rem;color:var(--grey);border-top:1px solid var(--rule);padding-top:.8rem}
+.factlist{margin:0;padding:0}
+.factlist dt{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cardinal);margin:0 0 .15rem}
+.factlist dd{margin:0 0 1rem;font-size:.97rem}
+.factlist dd:last-child{margin-bottom:0}
+
+/* ---- About: principles -------------------------------------------------- */
+.principles{margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem}
+.principles > div{padding:1rem 0 1.1rem;border-top:2px solid var(--ink)}
+.principles dt{font-family:var(--sans);font-weight:700;color:var(--ink);margin:0 0 .3rem;font-size:1rem}
+.principles dd{margin:0;font-size:.97rem}
+
+/* ---- Project tiles (home and Research pages) --------------------------- */
+.tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.tiles li{margin:0;display:flex}
+.tile{display:flex;flex-direction:column;width:100%;background:var(--paper);border:1px solid var(--rule);box-shadow:0 1px 3px rgba(46,45,41,.12);text-decoration:none;color:var(--text)}
+.tile:hover{border-color:var(--cardinal);color:var(--text)}
+.tile:hover .tile-title{text-decoration:underline;text-underline-offset:.18em}
+.tile-img{display:flex;align-items:center;justify-content:center;background:#F3EEE0;aspect-ratio:16/9;border-bottom:1px solid var(--rule)}
+.tile-img img{display:block}
+.tile-body{display:flex;flex-direction:column;gap:.55rem;padding:1.1rem 1.25rem 1.35rem}
+.tile-title{font-family:var(--sans);font-weight:700;font-size:1.02rem;line-height:1.3;color:var(--cardinal)}
+.tile-text{font-size:.93rem;line-height:1.5;color:var(--text)}
+
+/* ---- Approach diagram (home) ------------------------------------------- */
+.approach{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,24rem) minmax(0,1fr);grid-template-areas:"a a a" "b d c";gap:.6rem 1.6rem;align-items:center}
+.ap-diagram{grid-area:d;width:100%;height:auto;display:block}
+.ap-item h3{font-size:1.05rem;margin:0 0 .3rem}
+.ap-item p{margin:0;font-size:.95rem;line-height:1.5}
+.ap-a{grid-area:a;text-align:center;max-width:26rem;justify-self:center}
+.ap-b{grid-area:b;text-align:right}
+.ap-c{grid-area:c;text-align:left}
+
+/* ---- About: support ----------------------------------------------------- */
+.uses{margin:.4rem 0 1.4rem;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem}
+.uses > div{padding:.9rem 0 1rem;border-top:2px solid var(--cardinal)}
+.uses dt{font-family:var(--sans);font-weight:700;color:var(--ink);margin:0 0 .3rem}
+.uses dd{margin:0;font-size:.95rem}
+.band.support{background:var(--sand-light);border-top:0;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding-left:max(var(--gutter),calc(50vw - var(--half)));padding-right:max(var(--gutter),calc(50vw - var(--half)))}
+
+/* ---- Research: on-page jump links -------------------------------------- */
+.jump{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;margin-top:1.4rem;font-family:var(--sans);font-size:.85rem;font-weight:700}
+.jump a{text-decoration:none;box-shadow:inset 0 -2px var(--cardinal);padding-bottom:.1rem}
+.jump a:hover{color:var(--cardinal-deep)}
+
+/* ---- People ------------------------------------------------------------- */
+.people{list-style:none;margin:0;padding:0}
+.people > li{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:1.4rem;padding:1.2rem 0;border-top:1px solid var(--rule);margin:0}
+.people > li:first-child{border-top:2px solid var(--ink)}
+.people > li.noimg{grid-template-columns:minmax(0,1fr)}
+.people img{width:7rem;height:auto;display:block}
+.people h3{font-size:1.2rem;margin:0 0 .2rem}
+.people h3 a{color:var(--ink);text-decoration:none}
+.people h3 a:hover{color:var(--cardinal);text-decoration:underline}
+.people .role{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cardinal);margin:0 0 .5rem}
+.people .aff{list-style:none;padding:0;margin:0 0 .6rem;font-size:.95rem;color:var(--grey)}
+.people .aff li{margin:0 0 .1rem}
+
+/* ---- Buttons ------------------------------------------------------------ */
+.cta,.cta2{display:inline-block;font-family:var(--sans);font-size:.85rem;font-weight:700;padding:.65rem 1.1rem;text-decoration:none;line-height:1.2}
+.cta{background:var(--cardinal);color:#fff;border:1.5px solid var(--cardinal)}
+.cta:hover{background:var(--cardinal-deep);border-color:var(--cardinal-deep);color:#fff}
+.cta2{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.cta2:hover{background:var(--ink);color:#fff}
+.more{font-family:var(--sans);font-size:.85rem;font-weight:700}
+.after-list{margin-top:1.1rem}
+.empty{color:var(--grey);font-style:italic}
+
+/* ---- Footer (ink) ------------------------------------------------------- */
+.foot{background:var(--ink);color:#E7E3D8;margin-top:2.5rem;padding-top:2.2rem;padding-bottom:2.6rem;display:grid;grid-template-columns:var(--label) minmax(0,1fr);gap:var(--gap);font-size:.9rem}
+.foot .brand{color:#fff;align-items:flex-start}
+.foot .brand-name{font-size:.85rem}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.8rem 1.5rem;margin:0 0 1rem}
+.foot ul{display:flex;flex-wrap:wrap;gap:.2rem 1.3rem;list-style:none;margin:0;padding:0;font-family:var(--sans);font-weight:600;font-size:.85rem}
+.foot ul li{margin:0}
+.foot a{color:#fff;text-decoration:none}
+.foot a:hover{color:var(--sand);text-decoration:underline}
+.foot p{margin:0 0 .45rem;max-width:44rem;color:#C9C3AE}
+.foot .donate{display:inline-block;font-family:var(--sans);font-size:.85rem;font-weight:700;background:var(--cardinal);color:#fff;padding:.55rem 1.1rem;text-decoration:none;border:1.5px solid var(--cardinal)}
+.foot .donate:hover{background:var(--sand);border-color:var(--sand);color:var(--ink);text-decoration:none}
+.foot .copy{margin-top:1rem;padding-top:.9rem;border-top:1px solid rgba(255,255,255,.15);font-family:var(--sans);font-size:.78rem;color:#A9A391}
+
+/* ---- Responsive --------------------------------------------------------- */
+@media (max-width:900px){
+  :root{--label:9rem;--gap:1.8rem}
+  .hero-kolam{position:absolute;right:max(var(--gutter),calc(50vw - var(--half)));top:50%;transform:translateY(-50%);width:min(34%,19rem);height:auto;pointer-events:none}
+  .pcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:680px){
+  html{font-size:17px}
+  :root{--gutter:1.1rem}
+  .band,.foot{grid-template-columns:minmax(0,1fr);gap:.6rem}
+  .band{padding:2rem 0}
+  .hero{padding-top:2.4rem;padding-bottom:2.2rem}
+  .principles,.uses{grid-template-columns:minmax(0,1fr)}
+  .people > li{grid-template-columns:5rem minmax(0,1fr);gap:1rem}
+  .people img{width:5rem}
+  .matrix{font-size:.88rem}
+  .matrix th,.matrix td{padding:.55rem .3rem}
+  .matrix td.c,.matrix th.c{width:2.3rem}
+  .brand-name{font-size:.88rem}
+  .pcards{grid-template-columns:minmax(0,1fr)}
+  .tiles{grid-template-columns:minmax(0,1fr)}
+  .approach{grid-template-columns:minmax(0,1fr);grid-template-areas:"d" "a" "b" "c";gap:1rem}
+  .ap-diagram{max-width:18rem;justify-self:center}
+  .ap-a,.ap-b,.ap-c{text-align:left;justify-self:stretch;max-width:none}
+  .pcard.lead{flex-direction:column}
+  .pcard.lead .pphoto{width:100%}
+  .plist.posts > li{grid-template-columns:minmax(0,1fr)}
+  .posts .thumb{max-width:22rem}
+  .ptitle .kolam{width:44px;height:44px}
+}
+@media print{
+  .mast nav,.skip,.hero-kolam{position:absolute;right:max(var(--gutter),calc(50vw - var(--half)));top:50%;transform:translateY(-50%);width:min(34%,19rem);height:auto;pointer-events:none}
+  .hero,.phead,.foot{background:none;color:var(--ink)}
+}

@@ -1,0 +1,49 @@
+---
+layout: default
+title: "Research"
+permalink: /research/
+description: "Ongoing projects and publications of the Center for Intelligence and Human Affairs."
+# Projects: files in _projects/.
+# Publications and outputs: _data/publications.yml.
+---
+{%- assign projects = site.projects | sort: "order" -%}
+{%- assign pubs = site.data.publications -%}
+<header class="phead bleed">
+  <h1>Research</h1>
+  <p class="intro">The Center’s research spans empirical and mechanistic machine learning, human-centered AI, and legal scholarship. Projects are organized by question rather than by department, and many cross between these fields.</p>
+  <nav class="jump" aria-label="On this page"><a href="#projects">Ongoing projects</a><a href="#publications">Publications</a></nav>
+</header>
+
+<section class="band" id="projects" aria-labelledby="t-projects">
+  <h2 class="label" id="t-projects">Ongoing projects</h2>
+  <div class="body full">
+    {% include tiles.html projects=projects %}
+  </div>
+</section>
+
+<section class="band" id="publications" aria-labelledby="t-publications">
+  <h2 class="label" id="t-publications">Publications</h2>
+  <div class="body full">
+    {%- assign categories = "paper|Papers,preprint|Preprints,working_paper|Working papers,artifact|Research artifacts" | split: "," -%}
+    {%- assign shown = 0 -%}
+    {%- for c in categories %}
+    {%- assign parts = c | split: "|" -%}
+    {%- assign items = pubs | where: "category", parts[0] | sort: "year" | reverse -%}
+    {%- if items.size > 0 %}{%- assign shown = shown | plus: 1 %}
+    <h3 class="sub">{{ parts[1] }}</h3>
+    <ul class="plist">
+      {%- for o in items %}
+      <li>
+        <h4>{% if o.url %}<a href="{{ o.url }}">{{ o.title }}</a>{% else %}{{ o.title }}{% endif %}</h4>
+        <p class="meta">{{ o.authors }}{% if o.venue %}<span class="sep" aria-hidden="true">|</span><em>{{ o.venue }}</em>{% endif %}{% if o.year %}<span class="sep" aria-hidden="true">|</span>{{ o.year }}{% endif %}{% if o.project %}{% assign pp = site.projects | where: "slug", o.project | first %}{% if pp %}<span class="sep" aria-hidden="true">|</span>Project: <a href="{{ pp.url | relative_url }}">{{ pp.short_title | default: pp.title }}</a>{% endif %}{% endif %}</p>
+        {% if o.note %}<p class="sum">{{ o.note }}</p>{% endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- endfor %}
+    {%- if shown == 0 %}
+    <p>Papers, preprints, working papers, and research artifacts such as benchmarks, datasets, and code will be listed here as they are released. Work not yet released appears above under its project, with its current status.</p>
+    {%- endif %}
+  </div>
+</section>

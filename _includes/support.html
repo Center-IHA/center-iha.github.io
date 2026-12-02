@@ -1,0 +1,17 @@
+{%- comment -%} "Support the Center" section, shown on the Contact page. Edit the text here. {%- endcomment -%}
+{%- assign s = site.data.settings -%}
+<section class="band support" id="support" aria-labelledby="c-support">
+  <h2 class="label" id="c-support">Support the Center</h2>
+  <div class="body">
+    <p class="lede">The Center’s research depends on resources that are expensive for independent researchers to obtain. Support goes directly to the costs of doing the work.</p>
+    <dl class="uses">
+      <div><dt>Compute</dt><dd>GPU time to run open-weight models and intervene on their internal states: activation steering, probing, and the other mechanistic experiments that cannot be done through an API.</dd></div>
+      <div><dt>Model access</dt><dd>API access to frontier models from several providers, so that findings can be tested across systems rather than reported for a single model.</dd></div>
+      <div><dt>Data and evaluation</dt><dd>Building controlled benchmarks and, where a study calls for it, the human baselines against which model behavior is compared.</dd></div>
+      <div><dt>Open release</dt><dd>Preparing benchmarks, data, and code for public release, so that other researchers can check and extend the Center’s results.</dd></div>
+    </dl>
+    <p>Questions at the frontier of the field are increasingly ones that can only be asked with access to the systems themselves. Support of this kind lets the Center pursue them on the merits of the question, independently of any company or funder’s priorities.</p>
+    <p>The Center does not currently accept online payments. To discuss supporting its work, please get in touch.</p>
+    <p><a class="cta" href="mailto:{{ s.email }}?subject={{ s.support_subject | uri_escape }}">Contact us about support</a></p>
+  </div>
+</section>

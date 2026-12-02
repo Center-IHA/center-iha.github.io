@@ -1,0 +1,45 @@
+---
+layout: default
+---
+{%- comment -%} Project pages (files in _projects/). {%- endcomment -%}
+{%- assign related = site.data.publications | where: "project", page.slug -%}
+<header class="phead bleed">
+  <p class="crumb"><a href="{{ '/research/' | relative_url }}">Research</a> <span aria-hidden="true">/</span> Projects</p>
+  <div class="ptitle">{% include kolam.html project=page size="64" %}<h1>{{ page.title }}</h1></div>
+  {% include project-meta.html project=page %}
+</header>
+
+{%- if page.question %}
+<section class="band" aria-labelledby="q-label">
+  <h2 class="label" id="q-label">Research question</h2>
+  <div class="body"><p class="question">{{ page.question }}</p></div>
+</section>
+{%- endif %}
+
+<section class="band" aria-labelledby="s-label">
+  <h2 class="label" id="s-label">Summary</h2>
+  <div class="body"><p class="lede">{{ page.summary }}</p></div>
+</section>
+
+<section class="band" aria-label="Project description">
+  <div class="label" aria-hidden="true"></div>
+  <div class="body prose">
+{{ content }}
+  </div>
+</section>
+
+<section class="band" aria-labelledby="d-label">
+  <h2 class="label" id="d-label">Details</h2>
+  <div class="body">
+    <dl class="factlist">
+      <dt>Status</dt><dd>{{ page.status }}</dd>
+      {%- if page.researchers and page.researchers.size > 0 %}
+      <dt>Researchers</dt><dd>{{ page.researchers | array_to_sentence_string }}</dd>
+      {%- endif %}
+      <dt>Outputs</dt>
+      <dd>{% if related.size > 0 %}{% for o in related %}{% if o.url %}<a href="{{ o.url }}">{{ o.title }}</a>{% else %}{{ o.title }}{% endif %} ({{ o.year }}){% unless forloop.last %}<br>{% endunless %}{% endfor %}{% else %}None listed yet.{% endif %}</dd>
+    </dl>
+  </div>
+</section>
+
+<p><a class="more" href="{{ '/research/' | relative_url }}">← All research</a></p>
