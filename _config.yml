@@ -19,6 +19,10 @@ defaults:
   - scope: { path: "", type: "projects" }
     values: { layout: "project" }
 
+# Generates /sitemap.xml for search engines (built into GitHub Pages).
+plugins:
+  - jekyll-sitemap
+
 exclude:
   - README.md
   - Gemfile

@@ -7,6 +7,7 @@
   <title>{{ full_title | escape }}</title>
   <meta name="description" content="{{ desc | strip_html | escape }}">
   {% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  {% if s.google_verification and s.google_verification != "" %}<meta name="google-site-verification" content="{{ s.google_verification }}">{% endif %}
   <link rel="canonical" href="{{ page.url | absolute_url }}">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ s.name | escape }}">
@@ -24,7 +25,7 @@
   <link rel="apple-touch-icon" href="{{ '/assets/logo/apple-touch-icon.png' | relative_url }}">
   <link rel="preload" href="{{ '/assets/fonts/hanken-grotesk-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{{ '/assets/fonts/newsreader-latin-opsz-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   {%- if page.url == "/" %}
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"ResearchOrganization","name":{{ s.name | jsonify }},"url":{{ '/' | absolute_url | jsonify }},"description":{{ s.description | jsonify }}}
