@@ -10,7 +10,7 @@ order: 5
 status: "Ongoing research"
 blurb: "Provable conditions under which a model reconstructs protected attributes, such as race, that it was never given."
 summary: "Models trained without a protected attribute such as race as an explicit feature may nevertheless learn information about it. This project characterizes, with formal guarantees, the conditions under which such protected attributes can be reconstructed from the features a model does see."
-researchers: []
+researchers: ["Vish Karthikeyan"]
 description: "Research at the Center for Intelligence and Human Affairs on provable conditions under which models reconstruct protected attributes they were not given."
 ---
 

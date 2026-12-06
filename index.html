@@ -6,6 +6,8 @@ permalink: /
 ---
 {%- assign s = site.data.settings -%}
 {%- assign projects = site.projects | sort: "order" -%}
+{% include spotlight.html %}
+
 <header class="hero bleed">
   <img class="hero-kolam" src="{{ '/assets/kolams/hero.svg' | relative_url }}" alt="" aria-hidden="true">
   <h1>Center for Intelligence and Human&nbsp;Affairs</h1>

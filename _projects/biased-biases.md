@@ -10,7 +10,7 @@ order: 4
 status: "Ongoing research"
 blurb: "A position paper arguing that AI bias should be measured against the human decisions an AI system would replace."
 summary: "A position paper arguing that bias in AI systems should be evaluated in relation to the human decision-makers, or decision processes, that a system would replace, rather than exclusively against an abstract ideal of fairness."
-researchers: []
+researchers: ["Vish Karthikeyan"]
 description: "Research at the Center for Intelligence and Human Affairs arguing that AI bias research needs human baselines."
 ---
 

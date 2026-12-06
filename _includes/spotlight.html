@@ -1,0 +1,37 @@
+{%- comment -%} Research spotlight: full-width photo, recoloured in deep Cardinal and
+    Sandstone, headline centred. Content: _data/spotlight.yml {%- endcomment -%}
+{%- assign s = site.data.spotlight -%}
+{%- if s.project -%}
+{%- assign p = site.projects | where: "slug", s.project | first -%}
+{%- if p %}
+<section class="spot-hero bleed{% if s.align == "left" %} left{% endif %}" aria-labelledby="spot-head">
+  <svg class="spot-filter" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="ciha-duotone" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/>
+      <feComponentTransfer>
+        <feFuncR type="gamma" exponent="{{ s.gamma | default: 1 }}"/>
+        <feFuncG type="gamma" exponent="{{ s.gamma | default: 1 }}"/>
+        <feFuncB type="gamma" exponent="{{ s.gamma | default: 1 }}"/>
+      </feComponentTransfer>
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.149 0.243 0.337 0.431 0.610 0.788"/>
+        <feFuncG type="table" tableValues="0.020 0.033 0.046 0.059 0.375 0.690"/>
+        <feFuncB type="table" tableValues="0.020 0.033 0.046 0.059 0.275 0.490"/>
+      </feComponentTransfer>
+    </filter>
+  </svg>
+  {%- assign photo = site.static_files | where: "path", s.image | first -%}
+  {%- if photo %}
+  <img class="spot-img" src="{{ s.image | relative_url }}" alt="{{ s.image_alt }}">
+  {%- endif %}
+  <div class="spot-shade" aria-hidden="true"></div>
+  <div class="spot-inner">
+    {% if s.kicker %}<p class="spot-kicker">{{ s.kicker }}</p>{% endif %}
+    <h2 class="spot-head" id="spot-head"><a href="{{ p.url | relative_url }}">{{ s.headline }}</a></h2>
+    {% if s.dek %}<p class="spot-dek">{{ s.dek }}</p>{% endif %}
+    <p class="spot-link"><a href="{{ p.url | relative_url }}"><span class="spot-arrow" aria-hidden="true">→</span>{{ s.link_label | default: "Read more" }}<span class="vh">: {{ p.title }}</span></a></p>
+  </div>
+  {% if s.credit and s.credit != "" %}<p class="spot-credit">{{ s.credit }}</p>{% endif %}
+</section>
+{%- endif %}
+{%- endif %}

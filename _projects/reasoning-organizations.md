@@ -1,17 +1,15 @@
 ---
-# Project page → /projects/next-token-paradox/
+# Project page → /projects/reasoning-organizations/
 # Field reference: see the comment at the top of i-think-therefore-it-is.md.
-# Updated November 2026: the project is now a study of how a model's
-# reasoning is organized (chain of thought vs. dialogue, proposer–evaluator,
-# information sharing). The title predates this; consider renaming.
-title: "The Next-Token Paradox: From Language Prediction to Autonomous Agency"
-short_title: "The Next-Token Paradox"
+title: "Reasoning Organizations"
+# Formerly "The Next-Token Paradox: From Language Prediction to Autonomous Agency".
+short_title: "Reasoning Organizations"
 order: 3
 status: "Protocol complete · pilot under way"
 question: "Could the same base model make better decisions, for the same compute, if its reasoning were organized differently?"
 blurb: "Whether one base model makes better decisions, for the same compute, when its reasoning is organized like human argument."
 summary: "Language models now decide by writing a private chain of thought before they answer. Psychology suggests this may not be the best design: human reasoning works poorly alone and well in argument, and people judge others’ reasoning more strictly than their own. This study asks whether one base model can make better decisions, for the same compute, by organizing its reasoning differently: as two voices in dialogue, as a proposer with a separate evaluator, or as agents who must share private facts before deciding."
-researchers: []
+researchers: ["Vish Karthikeyan", "Pranav Ilango", "Saisha Kodali"]
 description: "Research at the Center for Intelligence and Human Affairs on whether organizing a language model's reasoning like human argument yields better decisions for the same compute."
 ---
 

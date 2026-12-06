@@ -28,7 +28,7 @@ status: "Completed · preprint forthcoming"
 question: "Do language models weigh evidence differently depending on who presents it?"
 blurb: "Language models discount credible evidence that contradicts a user’s stated beliefs, and the distortion may be mechanistically reversible."
 summary: "Do language models weigh evidence differently depending on who presents it? Across six models, we find that models systematically discount evidence contradicting a user’s stated beliefs, an effect amplified by preference tuning but not by user identity. The distortion persists even on non-social topics and generalizes to Gemini and Claude. Exploratory activation interventions reveal a four-dimensional belief representation whose removal reduces the distortion by 61–95% across three models, with limited effects on other capabilities. These findings suggest that conversational alignment can distort evidence evaluation, but the effect may be mechanistically reversible."
-researchers: []
+researchers: ["Vish Karthikeyan"]
 description: "Research at the Center for Intelligence and Human Affairs on whether language models weigh evidence differently depending on who presents it, and whether the distortion can be reversed mechanistically."
 ---
 

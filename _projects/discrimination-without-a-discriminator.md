@@ -11,7 +11,7 @@ status: "Ongoing research"
 question: "How should law respond when discriminatory outcomes arise through machine learning processes without anyone intentionally discriminating?"
 blurb: "How discrimination law’s intent and but-for causation requirements apply when a model learns proxies and no one intends to discriminate."
 summary: "When a model learns proxies for a protected attribute, discriminatory outcomes can arise without anyone intending to discriminate. This project examines how discrimination law, with its reliance on but-for causation and the intent requirement, should respond to such outcomes, and where causal and legal responsibility for them lies."
-researchers: []
+researchers: ["Vish Karthikeyan"]
 description: "Legal research at the Center for Intelligence and Human Affairs on learned proxies, but-for causation, and the intent requirement in discrimination law."
 ---
 

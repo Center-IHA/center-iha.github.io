@@ -1,0 +1,34 @@
+# ===========================================================================
+# RESEARCH SPOTLIGHT  (full-width photo at the top of the home page)
+#
+# The photo is recoloured automatically in deep Cardinal and Sandstone and
+# darkened so the headline stays readable. Upload an ordinary colour photo.
+# To hide the spotlight, delete the `project:` line.
+#
+# Fields:
+#   project:     File name of the project in _projects/ (without .md).
+#   kicker:      Small label above the headline.
+#   headline:    Plain-language headline. Keep it accurate to the findings.
+#   dek:         (optional) One line under the headline.
+#   link_label:  Text of the link to the project page.
+#   image:       The photo, e.g. /assets/spotlight/i-think-therefore-it-is.jpg
+#                (landscape, at least 2000 pixels wide). Until that file exists,
+#                a plain Cardinal panel is shown.
+#   image_alt:   Short description of the photo, for screen readers.
+#   credit:      Photographer credit, e.g. "Photo: Jane Doe / Unsplash".
+#   align:       left (headline on the left, photo clear on the right) or
+#                center (headline centred over an evenly darkened photo).
+#   gamma:       Brightness of the recoloured photo: 1 = as is, above 1
+#                darker (for bright photos), below 1 lighter (for dark ones).
+# ===========================================================================
+
+project: i-think-therefore-it-is
+kicker: "Research spotlight"
+headline: "Inside the model, your belief has a shape."
+dek: "Remove it, and the AI stops discounting evidence you disagree with, by up to 95%."
+link_label: "Read about the study"
+image: /assets/spotlight/i-think-therefore-it-is.jpg
+image_alt: "A researcher points at one brain scan on a wall of MRI films"
+credit: "Photo: Anna Shvets / Pexels"
+align: left
+gamma: 1.25
